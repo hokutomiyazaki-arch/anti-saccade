@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0b1a20" />
+<meta name="theme-color" content="#070707" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="ぎゃくタップ" />
-<meta name="description" content="光った方向・言われた方向の「反対」をタップする3分間のアンチサッケード。反射を止めて逆を選ぶ、脳のブレーキを使うFunctional Neuro TrainingのLite PWA。" />
-<title>ぎゃくタップ ─ アンチサッケード / Functional Neuro Training</title>
+<meta name="apple-mobile-web-app-title" content="アンチサッカード" />
+<meta name="description" content="光った方向・言われた方向の「反対」をタップする3分間のアンチサッカード。反射を止めて逆を選ぶ、脳のブレーキを使うFunctional Neuro TrainingのLite PWA。" />
+<title>アンチサッカード / Functional Neuro Training</title>
 
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,28 +18,21 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Shippori+Mincho:wght@500;700;800&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet" />
 
 <style>
-  /* ===== 配色：ユニバーサルデザイン（FNT共通） ===== */
-  :root{
-    --bg0:#0b1a20; --bg1:#123138; --bg2:#16414a;
-    --accent:#7fe0cd; --accent2:#3fa895; --accentInk:#06231d;
-    --flash:#ffd166; --flashInk:#2a1c00;
-    --ink:#f2faf7; --muted:#a8c6bf; --line:rgba(255,255,255,.14);
-    --card:rgba(255,255,255,.07); --good:#7fe0cd; --bad:#ffb4a8;
-    --vh:1vh;
-  }
+  /* ===== FNT共通：黒×金 ===== */
+
+  :root{ --bg0:#050505; --bg1:#0e0e0f; --bg2:#1a1916; --accent:#d8bd84; --accent2:#a8874f; --accentInk:#141008;
+  --ink:#f4f1ea; --muted:#9d978b; --line:rgba(216,189,132,.18); --card:rgba(255,255,255,.035); --good:#d8bd84; --bad:#ffb4a8; --flash:#f3dca6; --flashInk:#141008; --vh:1vh;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN",serif; --latin:"Cormorant Garamond","Times New Roman",serif; }
   *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
   html,body{ overflow-x:hidden; max-width:100%; min-height:100%; }
-  body{
-    font-family:"M PLUS Rounded 1c", system-ui, sans-serif; font-weight:700;
-    color:var(--ink); line-height:1.7;
-    background:radial-gradient(120% 90% at 50% 6%, var(--bg2) 0%, var(--bg1) 44%, var(--bg0) 100%);
-    background-attachment:fixed;
-    min-height:100vh; min-height:100dvh; min-height:calc(var(--vh) * 100);
-    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  }
+
+  body{ font-family:"Noto Sans JP", system-ui, sans-serif; font-weight:500; letter-spacing:.02em; color:var(--ink); line-height:1.7;
+  background:radial-gradient(110% 70% at 50% -10%, var(--bg2) 0%, var(--bg1) 45%, var(--bg0) 100%); background-attachment:fixed;
+  min-height:100vh; min-height:100dvh; min-height:calc(var(--vh) * 100);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   body.playing{ overflow:hidden; touch-action:none; }
   .scroll, .scroll *{ touch-action:auto !important; }
   body.playing header, body.playing footer{ visibility:hidden; pointer-events:none; }
@@ -49,24 +42,22 @@
   :focus-visible{ outline:3px solid var(--accent); outline-offset:3px; border-radius:8px; }
 
   /* ===== スプラッシュ（起動時だけ） ===== */
-  #splash{
-    position:fixed; inset:0; z-index:1000; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; text-align:center; padding:32px;
-    background:radial-gradient(120% 90% at 50% 20%, var(--bg2) 0%, var(--bg1) 45%, var(--bg0) 100%);
-    transition:opacity .45s ease, visibility .45s ease;
-  }
+
+  #splash{ position:fixed; inset:0; z-index:1000; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:32px;
+  background:radial-gradient(90% 60% at 50% 38%, #1c1a15 0%, #0b0b0b 55%, #030303 100%); transition:opacity .45s ease, visibility .45s ease; }
   #splash.hide{ opacity:0; visibility:hidden; pointer-events:none; }
-  #splash img{ width:132px; height:132px; margin-bottom:22px; border-radius:26px; }
-  #splash .fnt{ font-size:13px; letter-spacing:.24em; color:var(--muted); margin-bottom:14px; white-space:nowrap; }
-  #splash h1{ font-size:30px; font-weight:800; color:var(--accent); margin-bottom:10px; }
-  #splash .lead{ font-size:14px; color:var(--muted); margin-bottom:30px; }
-  #splash .tapstart{
-    min-height:52px; padding:14px 34px; border-radius:16px; font-size:17px; font-weight:800;
-    color:var(--accentInk); background:linear-gradient(180deg,var(--accent),var(--accent2));
-    animation:breathe 2.4s ease-in-out infinite;
-  }
+
+  #splash img{ width:96px; height:96px; margin-bottom:30px; border-radius:22px; box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.6); }
+
+  #splash .fnt{ font-family:var(--latin); font-size:13px; letter-spacing:.42em; color:var(--accent); margin-bottom:18px; }
+
+  #splash h1{ font-family:var(--serif); font-size:34px; font-weight:700; color:var(--ink); letter-spacing:.12em; margin-bottom:6px; }
+
+  #splash .lead{ font-family:var(--serif); font-size:15px; color:var(--muted); letter-spacing:.14em; line-height:2; margin-bottom:38px; }
+
+  #splash .tapstart{ min-height:52px; padding:14px 46px; border-radius:999px; font-size:15px; font-weight:500; letter-spacing:.24em; color:var(--accent); background:transparent; border:1px solid var(--accent); animation:breathe 2.8s ease-in-out infinite; }
   #splash .copy{ position:absolute; bottom:calc(20px + env(safe-area-inset-bottom)); font-size:11px; color:var(--muted); }
-  @keyframes breathe{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.05); } }
+  @keyframes breathe{ 0%,100%{ box-shadow:0 0 0 0 rgba(216,189,132,0); } 50%{ box-shadow:0 0 28px 2px rgba(216,189,132,.28); } }
   #splash .audioNote{ display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:22px; }
   #splash .audioNote .note{ font-size:12px; color:var(--muted); }
   .muteToggle{
@@ -80,11 +71,13 @@
   .app{ width:100%; max-width:480px; margin:0 auto; min-height:100vh; min-height:calc(var(--vh) * 100);
     display:flex; flex-direction:column; }
   header{ display:flex; align-items:center; justify-content:space-between; padding:12px 16px 4px; }
+
   .logo{ display:flex; align-items:center; gap:10px; }
+
   .logo img{ width:34px; height:34px; }
   .logo b{ font-size:15px; font-weight:800; letter-spacing:.02em; }
-  .menuBtn{ width:46px; height:46px; border-radius:12px; background:var(--card); color:var(--ink);
-    font-size:22px; display:flex; align-items:center; justify-content:center; }
+
+  .menuBtn{ width:46px; height:46px; border-radius:50%; background:transparent; border:1px solid var(--line); color:var(--accent); font-size:18px; display:flex; align-items:center; justify-content:center; }
   main{ flex:1; display:flex; flex-direction:column; padding:8px 20px 4px; }
   .screen{ display:none; flex:1; flex-direction:column; }
   .screen.active{ display:flex; }
@@ -98,16 +91,17 @@
     background:var(--card); border:1px solid var(--line); font-size:15px; line-height:1.7; }
   .howList .no{ flex:none; width:26px; height:26px; border-radius:50%; background:var(--accent);
     color:var(--accentInk); font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; }
-  .pts{ margin:4px 0 14px; padding:14px 16px; border-radius:14px; background:rgba(127,224,205,.08);
-    border:1px solid rgba(127,224,205,.28); font-size:14px; line-height:1.9; color:var(--muted); }
+  .pts{ margin:4px 0 14px; padding:14px 16px; border-radius:14px; background:var(--card);
+    border:1px solid var(--line); font-size:14px; line-height:1.9; color:var(--muted); }
   .pts b{ color:var(--ink); }
   .best{ font-size:14px; color:var(--muted); text-align:center; margin:6px 0 14px; }
   .best b{ color:var(--accent); font-size:18px; }
   .cta{ margin-top:auto; }
-  .btn{ width:100%; min-height:56px; padding:16px; border-radius:16px; font-size:17px; font-weight:800;
-    color:var(--accentInk); background:linear-gradient(180deg,var(--accent),var(--accent2)); }
+
+  .btn{ width:100%; min-height:54px; padding:14px; border-radius:999px; font-size:15px; font-weight:700; letter-spacing:.2em; color:var(--accentInk); background:linear-gradient(135deg,#ead3a0 0%,#cfb077 45%,#a8874f 100%); box-shadow:0 8px 24px rgba(168,135,79,.18); margin:6px 0; }
   .btn:active{ transform:translateY(1px); }
-  .btn.ghost{ color:var(--ink); background:transparent; border:1px solid var(--line); }
+
+  .btn.ghost{ color:var(--accent); background:transparent; border:1px solid var(--line); box-shadow:none; }
   .spacer{ height:14px; }
 
   /* ===== プレイ画面（全面） ===== */
@@ -119,13 +113,13 @@
     background:radial-gradient(120% 90% at 50% 50%, var(--bg2) 0%, var(--bg1) 48%, var(--bg0) 100%); }
   body.playing #play{ display:block; }
   .dirBtn{ position:absolute;
-    width:clamp(66px,19vw,92px); height:clamp(66px,19vw,92px); border-radius:20px;
-    background:var(--card); border:2px solid var(--line); color:var(--muted);
+    width:clamp(66px,19vw,92px); height:clamp(66px,19vw,92px); border-radius:50%;
+    background:rgba(255,255,255,.025); border:1px solid var(--line); color:var(--accent);
     font-size:clamp(24px,7vw,32px); display:flex; align-items:center; justify-content:center;
     transition:background .08s ease, border-color .08s ease, transform .08s ease; touch-action:manipulation; }
   .dirBtn:active{ transform:scale(.95); }
   .dirBtn.flash{ background:var(--flash); border-color:var(--flash); color:var(--flashInk);
-    box-shadow:0 0 0 8px rgba(255,209,102,.30); }
+    box-shadow:0 0 0 8px rgba(243,220,166,.30); }
   .dirBtn.ok{ background:var(--good); border-color:var(--good); color:var(--accentInk); }
   .dirBtn.ng{ background:var(--bad); border-color:var(--bad); color:#3a0d06; }
   .p0{ top:var(--edgeT); left:50%; transform:translateX(-50%); }            /* 上 */
@@ -153,13 +147,13 @@
     top:calc(50% + 118px); display:flex; gap:10px; }
   .ctrl button{ min-height:44px; padding:10px 18px; border-radius:14px; font-size:14px;
     color:var(--ink); background:var(--card); border:1px solid var(--line); }
-  .pauseCover{ position:absolute; inset:0; background:rgba(11,26,32,.82); display:none;
+  .pauseCover{ position:absolute; inset:0; background:rgba(0,0,0,.82); display:none;
     flex-direction:column; align-items:center; justify-content:center; gap:14px; z-index:45; text-align:center; padding:24px; }
   .pauseCover.show{ display:flex; }
   .pauseCover b{ font-size:24px; color:var(--accent); }
   .pauseCover .btn{ max-width:280px; }
   .countIn{ position:absolute; inset:0; display:none; align-items:center; justify-content:center;
-    font-size:88px; font-weight:800; color:var(--accent); z-index:44; background:rgba(11,26,32,.55); }
+    font-size:88px; font-weight:800; color:var(--accent); z-index:44; background:rgba(0,0,0,.55); }
   .countIn.show{ display:flex; }
 
   /* ===== 結果 ===== */
@@ -173,25 +167,28 @@
   .stat .v{ font-size:22px; font-weight:800; }
 
   /* フッター */
-  footer{ padding:20px 20px calc(20px + env(safe-area-inset-bottom)); text-align:center; }
+
+  footer{ padding:18px 20px calc(18px + env(safe-area-inset-bottom)); text-align:center; }
   .med{ font-size:11.5px; color:var(--muted); line-height:1.75; }
-  .fnt-copy{ display:block; margin-top:14px; font-size:11px; letter-spacing:.14em; color:var(--muted); opacity:.8; }
+
+  .fnt-copy{ display:block; font-family:var(--latin); font-size:12px; letter-spacing:.3em; color:var(--muted); opacity:.8; }
 
   /* サイドメニュー */
   .overlay{ position:fixed; inset:0; background:rgba(0,0,0,.55); opacity:0; visibility:hidden;
     transition:opacity .3s ease, visibility .3s ease; z-index:80; }
   .overlay.open{ opacity:1; visibility:visible; }
-  .side{ position:fixed; top:0; right:0; height:100%; width:min(84%,340px); z-index:90;
-    background:var(--bg1); border-left:1px solid var(--line); transform:translateX(100%);
-    transition:transform .3s ease; display:flex; flex-direction:column;
-    padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
-    overflow-y:auto; touch-action:auto !important; -webkit-overflow-scrolling:touch; }
+
+  .side{ position:fixed; top:0; right:0; height:100%; width:min(86%,340px); z-index:90; background:var(--bg1); border-left:1px solid var(--line); transform:translateX(100%);
+  transition:transform .3s ease; display:flex; flex-direction:column; padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom)); overflow-y:auto; }
+  .side{ touch-action:auto !important; -webkit-overflow-scrolling:touch; }
   .side *{ touch-action:auto !important; }
   .side.open{ transform:translateX(0); }
-  .side .top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+
+  .side .top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
   .side .top b{ font-size:16px; font-weight:800; }
   .side .closeBtn{ width:44px; height:44px; border-radius:12px; background:var(--card); color:var(--ink); font-size:20px; }
-  .side h4{ font-size:12px; letter-spacing:.14em; color:var(--accent); margin:18px 0 10px; }
+
+  .side h4{ font-size:11px; letter-spacing:.3em; color:var(--accent); margin:20px 0 8px; }
   .side .whybox{ font-size:13px; color:var(--muted); line-height:1.95; }
   .side .whybox b{ color:var(--ink); }
   .side .whybox p + p{ margin-top:10px; }
@@ -206,6 +203,44 @@
     padding:10px 14px; border-radius:12px; z-index:130; opacity:0; visibility:hidden; transition:opacity .3s ease, visibility .3s ease; }
   .lockbar.show{ opacity:1; visibility:visible; }
 
+
+  #splash h1{ font-size:clamp(22px,6vw,34px); }
+  #splash h1 .lat{ display:block; font-family:var(--latin); font-size:25px; font-weight:500; letter-spacing:.22em; color:var(--accent); line-height:1.1; margin-bottom:14px; }
+  #splash .rule{ width:56px; height:1px; background:linear-gradient(90deg,transparent,var(--accent),transparent); margin:14px auto 16px; }
+  #splash{ overflow-y:auto; }
+  #splash .fnt{ white-space:normal; }
+  .logo{ min-width:0; }
+  .logo b{ font-family:var(--serif); font-size:16px; letter-spacing:.12em; color:var(--accent); }
+  .menuBtn{ flex:none; }
+  h2{ font-family:var(--serif); font-weight:700; letter-spacing:.08em; line-height:1.6; }
+  .muteToggle,.ctrl button{ border-radius:999px; background:transparent; border:1px solid var(--line); color:var(--accent); font-weight:500; }
+  .howList li,.pts,.stat{ position:relative; border-radius:18px; background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)); border:1px solid var(--line); }
+  .howList li::before,.pts::before,.stat::before{ content:''; position:absolute; left:18px; right:18px; top:0; height:1px; background:linear-gradient(90deg,transparent,var(--accent),transparent); opacity:.7; }
+  .howList .no{ background:transparent; border:1px solid var(--accent); color:var(--accent); font-family:var(--latin); font-weight:600; font-size:20px; }
+  #play{ background:radial-gradient(90% 70% at 50% 50%,#1a1916 0%,#0e0e0f 48%,#050505 100%); }
+  .dirBtn.flash{ box-shadow:0 0 24px rgba(243,220,166,.5),0 0 0 8px rgba(243,220,166,.18); }
+  .dirBtn.cue{ border:2px solid var(--accent); box-shadow:0 0 18px rgba(216,189,132,.3); }
+  .scoreNow,.resultBig .num{ font-family:var(--latin); font-weight:600; color:var(--accent); }
+  .scoreNow{ font-size:48px; }
+  .resultBig .num{ font-size:72px; }
+  .timeLeft{ font-family:var(--latin); font-size:22px; }
+  .fix{ color:var(--accent); font-weight:400; }
+  .countIn{ font-family:var(--latin); font-weight:500; }
+  .cueWord.listen{ color:var(--accent); animation:listenPulse 2.8s ease-in-out infinite; }
+  .cueWord.explanation{ font-size:clamp(13px,3.5vw,18px); line-height:1.7; overflow-wrap:anywhere; }
+  @keyframes listenPulse{ 0%,100%{ opacity:1; } 50%{ opacity:.4; } }
+  #rMiss{ display:block; margin-top:6px; font-size:11px; font-weight:500; color:var(--muted); }
+  #rMiss[hidden]{ display:none; }
+  .side .learn a{ overflow-wrap:anywhere; }
+  .side .side-copy{ padding-top:22px; }
+  .lockbar{ background:rgba(20,19,16,.98); border-color:var(--line); }
+  @media (max-height:600px){
+    #splash{ justify-content:flex-start; padding:20px; }
+    #splash img{ flex:none; width:64px; height:64px; margin-bottom:14px; }
+    #splash .lead{ margin-bottom:16px; }
+    #splash .copy{ position:static; margin-top:20px; }
+  }
+
   @media (prefers-reduced-motion: reduce){
     *{ animation:none !important; transition:none !important; }
   }
@@ -214,10 +249,11 @@
 <body>
 
 <!-- ============ スプラッシュ（起動時だけ／音声のunlock） ============ -->
-<div id="splash" role="dialog" aria-label="ぎゃくタップを開始">
+<div id="splash" role="dialog" aria-label="アンチサッカードを開始">
   <img src="FNT512.png" alt="FNT ロゴ" />
   <div class="fnt">FUNCTIONAL NEURO TRAINING</div>
-  <h1>ぎゃくタップ</h1>
+  <h1><span class="lat">ANTI-SACCADE</span>アンチサッカード</h1>
+  <div class="rule"></div>
   <p class="lead">光った方向、言われた方向の「反対」をタップ。</p>
   <button class="tapstart" id="tapStart">タップで開始</button>
   <div class="audioNote">
@@ -230,7 +266,7 @@
 <!-- ============ 本体 ============ -->
 <div class="app" id="app" aria-hidden="true">
   <header>
-    <div class="logo"><img src="FNT512-transparent.png" alt="" /><b>ぎゃくタップ</b></div>
+    <div class="logo"><img src="FNT512-transparent.png" alt="" /><b>アンチサッカード</b></div>
     <button class="menuBtn" id="menuBtn" aria-label="メニューを開く" aria-haspopup="true">☰</button>
   </header>
 
@@ -248,7 +284,8 @@
       </ul>
       <div class="pts">
         <b>正解</b>：速いほど高得点（最大 +100）<br>
-        <b>まちがい</b>：−50　／　<b>時間切れ（2.5秒）</b>：−30
+        <b>まちがい</b>：−50　／　<b>時間切れ（2.5秒）</b>：−30<br>
+        音声の時間切れは減点なし。続くと文字の合図に切り替えます。
       </div>
       <p class="best" id="bestLine"></p>
       <div class="cta">
@@ -269,7 +306,7 @@
         <div class="stat"><div class="k">正解</div><div class="v" id="rOk">0</div></div>
         <div class="stat"><div class="k">正解率</div><div class="v" id="rRate">0%</div></div>
         <div class="stat"><div class="k">平均の速さ</div><div class="v" id="rRt">-</div></div>
-        <div class="stat"><div class="k">まちがい／時間切れ</div><div class="v" id="rNg">0 / 0</div></div>
+        <div class="stat"><div class="k">まちがい／時間切れ</div><div class="v" id="rNg">0 / 0</div><small id="rMiss" hidden></small></div>
       </div>
       <p class="desc">点滅でも声でも、つい「光った方」「言われた方」に手が出る。その一瞬を止めるのが、今日使った脳のブレーキです。</p>
       <div class="cta">
@@ -325,7 +362,7 @@
 
   <h4>なぜ効くの？（神経科学）</h4>
   <div class="whybox">
-    <p><b>アンチサッケード＝「見たくなる方」を止めて、逆を選ぶ課題。</b>光ったもの、呼ばれた方向には、目も手も反射的に引っぱられます。</p>
+    <p><b>アンチサッカード＝「見たくなる方」を止めて、逆を選ぶ課題。</b>光ったもの、呼ばれた方向には、目も手も反射的に引っぱられます。</p>
     <p>その反射にブレーキをかけ、「反対だ」と行動を切り替えるのは、脳のおでこ側、<b>前頭前野と前帯状皮質（ACC）</b>。注意を配り直し、間違いに気づいて直す、脳の司令塔です。</p>
     <p>点滅（目）と声（耳）が混ざるので、どちらから来ても同じブレーキを使う練習になります。</p>
   </div>
@@ -349,7 +386,7 @@
 
 <script>
 /* =====================================================================
-   ぎゃくタップ（アンチサッケード）本体JS
+   アンチサッカード 本体JS
    ・状態は window. に載せる（iOSメモリ対策）
    ・経過時間は Date.now() の壁時計（一時停止中の時間は足さない）
    ・音声＝SpeechSynthesis。使えない／オフのときは中央に文字で出す
@@ -409,7 +446,7 @@ function unlockAudio(){
     }
   }catch(e){}
 }
-function showLockbar(){ const b = $('lockbar'); b.classList.add('show'); setTimeout(()=>b.classList.remove('show'), 5000); }
+function showLockbar(message){ const b = $('lockbar'); b.textContent = message || '音声を再生できませんでした。方向は画面の文字で出るので、そのまま続けられます。'; b.classList.add('show'); clearTimeout(window.lockbarT); window.lockbarT = setTimeout(()=>b.classList.remove('show'), 5000); }
 function beep(freq, dur, vol){
   if(window.muted || !window.audioReady || !window.audioCtx) return;
   try{
@@ -461,14 +498,14 @@ document.addEventListener('visibilitychange', () => {
 /* ======================= ゲーム本体 ======================= */
 function newState(){
   return { running:false, paused:false, startAt:0, pausedAccum:0, pauseStart:0,
-    score:0, ok:0, ng:0, to:0, rts:[], trial:null, nextAt:0, lastDir:-1, timer:null, flashOff:null };
+    score:0, ok:0, ng:0, to:0, miss:0, voiceMissStreak:0, voiceOff:false, rts:[], trial:null, nextAt:0, lastDir:-1, timer:null, flashOff:null };
 }
 window.G = newState();
 
 function elapsed(){ const g = window.G; return (g.paused ? g.pauseStart : Date.now()) - g.startAt - g.pausedAccum; }
 function fmt(ms){ const s = Math.max(0, Math.ceil(ms/1000)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
 
-function clearBtnStyles(){ document.querySelectorAll('.dirBtn').forEach(b => b.classList.remove('flash','ok','ng')); }
+function clearBtnStyles(){ document.querySelectorAll('.dirBtn').forEach(b => b.classList.remove('flash','ok','ng','cue')); }
 function showDelta(v){
   const el = $('delta');
   el.textContent = (v > 0 ? '+' : '') + v;
@@ -478,6 +515,8 @@ function showDelta(v){
 function addScore(v){ const g = window.G; g.score = Math.max(0, g.score + v); $('scoreNow').textContent = g.score; showDelta(v); }
 
 function startGame(){
+  clearCueWord();
+  clearTimeout(window.feedbackT); clearTimeout(window.deltaT);
   window.G = newState();
   const g = window.G;
   $('scoreNow').textContent = '0'; $('timeLeft').textContent = fmt(SESSION_MS);
@@ -508,15 +547,16 @@ function startTrial(){
   const useVoice = Math.random() < 0.5;
   const t = { dir:d, cue: useVoice ? 'voice' : 'flash', onset:0 };
   g.trial = t;
-  clearBtnStyles(); $('cueWord').textContent = '';
+  clearBtnStyles(); clearCueWord();
   if(t.cue === 'flash'){
     const b = document.querySelector('.dirBtn[data-d="' + d + '"]');
     b.classList.add('flash'); t.onset = Date.now();
     clearTimeout(g.flashOff); g.flashOff = setTimeout(()=>{ b.classList.remove('flash'); }, FLASH_MS);
   }else{
-    if(window.muted || !window.ttsOK){
-      t.cue = 'text'; $('cueWord').textContent = DIR_NAMES[d]; t.onset = Date.now();
+    if(window.muted || !window.ttsOK || g.voiceOff){
+      t.cue = 'text'; setCueWord(DIR_NAMES[d]); t.onset = Date.now();
     }else{
+      setCueWord('🔊', 'listen');
       try{
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(DIR_NAMES[d]);
@@ -526,15 +566,46 @@ function startTrial(){
         // onstart が来ない端末の保険：少し待っても始まらなければ文字に切り替える
         setTimeout(() => {
           if(window.G.trial === t && !t.onset){
-            t.cue = 'text'; $('cueWord').textContent = DIR_NAMES[d]; t.onset = Date.now();
+            t.cue = 'text'; setCueWord(DIR_NAMES[d]); t.onset = Date.now();
+            try{ window.speechSynthesis.cancel(); }catch(e){}
           }
         }, 700);
-      }catch(e){ t.cue = 'text'; $('cueWord').textContent = DIR_NAMES[d]; t.onset = Date.now(); }
+      }catch(e){ t.cue = 'text'; setCueWord(DIR_NAMES[d]); t.onset = Date.now(); }
     }
   }
 }
 
-function endTrial(){ const g = window.G; g.trial = null; setTimeout(()=>{ if(!window.G.trial) $('cueWord').textContent=''; }, 250); scheduleNext(); }
+// 中央表示の消去はこのタイマーだけで管理する。
+function clearCueWord(){ clearTimeout(window.cueWordT); $('cueWord').textContent = ''; $('cueWord').className = 'cueWord'; }
+function setCueWord(text, style, duration){
+  clearCueWord();
+  $('cueWord').textContent = text; $('cueWord').className = 'cueWord' + (style ? ' ' + style : '');
+  if(duration) window.cueWordT = setTimeout(clearCueWord, duration);
+}
+function endTrial(message, duration){
+  const g = window.G; g.trial = null;
+  try{ window.speechSynthesis && window.speechSynthesis.cancel(); }catch(e){}
+  if(message) setCueWord(message, 'explanation', duration);
+  else clearCueWord();
+  scheduleNext();
+  if(duration) g.nextAt = Math.max(g.nextAt, Date.now() + duration);
+}
+function timeoutTrial(){
+  const g = window.G, t = g.trial, target = (t.dir + 4) % 8;
+  const voice = t.cue === 'voice';
+  if(voice){
+    g.miss++; g.voiceMissStreak++; addScore(0);
+    if(g.voiceMissStreak >= 2){
+      g.voiceOff = true;
+      showLockbar('声が聞こえないようなので、方向を画面の文字で出します');
+    }
+  }else{ g.to++; addScore(-30); beep(220, 0.18); }
+  clearBtnStyles();
+  document.querySelector('.dirBtn[data-d="' + t.dir + '"]').classList.add('cue');
+  document.querySelector('.dirBtn[data-d="' + target + '"]').classList.add('ok');
+  clearTimeout(window.feedbackT); window.feedbackT = setTimeout(clearBtnStyles, voice ? 1200 : 800);
+  endTrial(voice ? '聞こえなかった？ ' + DIR_NAMES[t.dir] + '→' + DIR_NAMES[target] : '時間切れ', voice ? 1200 : 800);
+}
 
 function tick(){
   const g = window.G;
@@ -545,7 +616,7 @@ function tick(){
   const now = Date.now();
   if(g.trial){
     if(g.trial.onset && now - g.trial.onset > TIMEOUT_MS){
-      g.to++; addScore(-30); beep(220, 0.18); endTrial();
+      timeoutTrial();
     }
   }else if(now >= g.nextAt){
     startTrial();
@@ -555,6 +626,7 @@ function tick(){
 function onTap(e){
   const g = window.G;
   if(!g.running || g.paused || !g.trial || !g.trial.onset) return;
+  if(g.trial.cue === 'voice') g.voiceMissStreak = 0;
   const d = parseInt(e.currentTarget.dataset.d, 10);
   const target = (g.trial.dir + 4) % 8;
   const rt = Date.now() - g.trial.onset;
@@ -569,7 +641,7 @@ function onTap(e){
     btn.classList.add('ng');
     const correct = document.querySelector('.dirBtn[data-d="' + target + '"]'); if(correct) correct.classList.add('ok');
   }
-  setTimeout(clearBtnStyles, 260);
+  clearTimeout(window.feedbackT); window.feedbackT = setTimeout(clearBtnStyles, 260);
   endTrial();
 }
 document.querySelectorAll('.dirBtn').forEach(b => b.addEventListener('pointerdown', onTap));
@@ -578,7 +650,7 @@ function pauseGame(){
   const g = window.G; if(!g.running || g.paused) return;
   g.paused = true; g.pauseStart = Date.now();
   // 途中の試行は無効にして、再開したら新しい試行から
-  g.trial = null; clearBtnStyles(); $('cueWord').textContent = '';
+  g.trial = null; clearTimeout(g.flashOff); clearTimeout(window.feedbackT); clearBtnStyles(); clearCueWord();
   try{ window.speechSynthesis && window.speechSynthesis.cancel(); }catch(e){}
   $('pauseCover').classList.add('show'); releaseWakeLock();
 }
@@ -587,7 +659,7 @@ function resumeGame(){
   g.pausedAccum += Date.now() - g.pauseStart; g.paused = false;
   $('pauseCover').classList.remove('show'); scheduleNext(); acquireWakeLock();
 }
-function stopTimers(){ const g = window.G; clearInterval(g.timer); clearTimeout(g.flashOff); g.running = false; try{ window.speechSynthesis && window.speechSynthesis.cancel(); }catch(e){} }
+function stopTimers(){ const g = window.G; clearInterval(g.timer); clearTimeout(g.flashOff); clearTimeout(window.feedbackT); clearTimeout(window.deltaT); clearCueWord(); g.trial = null; g.running = false; try{ window.speechSynthesis && window.speechSynthesis.cancel(); }catch(e){} }
 function quitGame(){
   stopTimers(); $('pauseCover').classList.remove('show');
   document.body.classList.remove('playing'); releaseWakeLock(); clearBtnStyles();
@@ -604,6 +676,8 @@ function finishGame(){
   $('rRate').textContent = total ? Math.round(g.ok / total * 100) + '%' : '0%';
   $('rRt').textContent = avg ? avg.toFixed(2) + '秒' : '-';
   $('rNg').textContent = g.ng + ' / ' + g.to;
+  $('rMiss').hidden = g.miss === 0;
+  $('rMiss').textContent = g.miss > 0 ? '声が聞こえず無効：' + g.miss + ' 回（減点なし）' : '';
   const best = getBest();
   if(g.score > best){ try{ localStorage.setItem(LS_BEST, String(g.score)); }catch(e){} $('rBest').textContent = best > 0 ? '自己ベスト更新！（前回 ' + best + ' pt）' : '初回の記録です'; }
   else{ $('rBest').textContent = '自己ベスト ' + best + ' pt'; }
